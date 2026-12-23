@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/banner.webp" alt="HyperOS 3.1 on the Xiaomi Mi MIX 3 5G, from Android 9 to Android 16, next to a drawing of a sliding phone" width="100%"></p>
+<p align="center"><img src="docs/images/banner.webp" alt="HyperOS 3.1 on the Xiaomi Mi MIX 3 5G, from Android 9 to Android 16, with two real screenshots: home screen and About phone" width="100%"></p>
 
 <div align="center">
 
