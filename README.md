@@ -71,7 +71,7 @@ The most useful part if you are porting HyperOS to another device.
 ## What's inside
 
 - [`scripts/`](scripts/): macOS scripts (adb, fastboot) to back up, install and diagnose. They expect images you build yourself.
-- [`outils/`](outils/): Tools: ext4 to tar with attributes, kernel, dex search, patches. Offsets are version-specific, and assertions stop the script if a file differs.
+- [`outils/`](outils/): ext4 to tar conversion with attributes, kernel, dex search, patches. Offsets are version-specific, and assertions stop the script if a file differs.
 - [`vendor/`](vendor/): Files and properties added to the vendor partition.
 - [`appli/`](appli/): Small signature app.
 

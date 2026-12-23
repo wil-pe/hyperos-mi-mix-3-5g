@@ -71,7 +71,7 @@ La parte más útil si estás portando HyperOS a otro dispositivo.
 ## Contenido
 
 - [`scripts/`](scripts/): Scripts de macOS (adb, fastboot) para respaldar, instalar y diagnosticar. Esperan imágenes que debes construir tú mismo.
-- [`outils/`](outils/): Herramientas: conversión de ext4 a tar con atributos, kernel, búsqueda en dex, parches. Los offsets dependen de la versión y las aserciones detienen el script si un archivo es distinto.
+- [`outils/`](outils/): conversión de ext4 a tar con atributos, kernel, búsqueda en dex, parches. Los offsets dependen de la versión y las aserciones detienen el script si un archivo es distinto.
 - [`vendor/`](vendor/): Archivos y propiedades añadidos a la partición vendor.
 - [`appli/`](appli/): Pequeña app de firma.
 
