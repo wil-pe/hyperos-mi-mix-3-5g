@@ -20,7 +20,9 @@ By [William M.](https://www.linkedin.com/in/william-moulin), with the help of Cl
 > [!NOTE]
 > **No ROM is distributed here.** HyperOS belongs to Xiaomi. You get the method, not a ready-to-flash image.
 
-<!-- captures -->
+| Home | About phone | Settings | Camera |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/home.webp" alt="HyperOS 3.1 home screen on the Mi MIX 3 5G, with clock, weather widget and apps" width="200"> | <img src="docs/images/about.webp" alt="About phone screen: Mi MIX 3 5G, HyperOS 3.0.302.0, Android 16, Build by William M." width="200"> | <img src="docs/images/settings.webp" alt="HyperOS 3.1 Settings in dark mode, in French, with Wi-Fi and Bluetooth on" width="200"> | <img src="docs/images/camera.webp" alt="Xiaomi camera app previewing a watch with the rear camera" width="200"> |
 
 ## What works
 

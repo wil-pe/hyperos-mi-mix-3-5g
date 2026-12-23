@@ -20,7 +20,9 @@ Par [William M.](https://www.linkedin.com/in/william-moulin), avec l'aide de Cla
 > [!NOTE]
 > **Aucune ROM n'est distribuée ici.** HyperOS appartient à Xiaomi. Vous trouverez la méthode, pas une image prête à flasher.
 
-<!-- captures -->
+| Accueil | À propos | Paramètres | Appareil photo |
+|:---:|:---:|:---:|:---:|
+| <img src="docs/images/home.webp" alt="Écran d'accueil HyperOS 3.1 sur le Mi MIX 3 5G, avec horloge, widget météo et applis" width="200"> | <img src="docs/images/about.webp" alt="Écran À propos du téléphone : Mi MIX 3 5G, HyperOS 3.0.302.0, Android 16, Build by William M." width="200"> | <img src="docs/images/settings.webp" alt="Paramètres d'HyperOS 3.1 en mode sombre, avec Wi-Fi et Bluetooth activés" width="200"> | <img src="docs/images/camera.webp" alt="Appli photo Xiaomi : aperçu d'une montre avec la caméra arrière" width="200"> |
 
 ## Ce qui marche
 
