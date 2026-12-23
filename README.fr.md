@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/banner.webp" alt="HyperOS 3.1 sur Xiaomi Mi MIX 3 5G, d'Android 9 à Android 16, avec deux vraies captures : écran d'accueil et À propos du téléphone" width="100%"></p>
+<p align="center"><img src="docs/images/banner.webp" alt="HyperOS 4 sur Xiaomi Mi MIX 3 5G, d'Android 9 à Android 17, avec deux vraies captures : écran d'accueil et À propos du téléphone" width="100%"></p>
 
 <div align="center">
 
@@ -6,11 +6,11 @@
 
 </div>
 
-# HyperOS 3.1 (Android 16) sur Xiaomi Mi MIX 3 5G
+# HyperOS 4 (Android 17) sur Xiaomi Mi MIX 3 5G
 
-![Android 16](https://img.shields.io/badge/Android-16-3DDC84?logo=android&logoColor=white) ![HyperOS 3.1](https://img.shields.io/badge/HyperOS-3.1-FF6900) ![andromeda](https://img.shields.io/badge/device-andromeda-5F8FF0) [![MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
+![Android 17](https://img.shields.io/badge/Android-17-3DDC84?logo=android&logoColor=white) ![HyperOS 4](https://img.shields.io/badge/HyperOS-4-FF6900) ![andromeda](https://img.shields.io/badge/device-andromeda-5F8FF0) [![MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-Un téléphone de 2019 livré sous Android 9, qui tourne maintenant sous HyperOS 3.1, slider compris. Ce dépôt contient les outils, les correctifs et le journal complet de ce qui a cassé, et pourquoi.
+Un téléphone de 2019 livré sous Android 9, qui tourne maintenant sous HyperOS 4, slider compris. Il est passé par HyperOS 3.1, puis à la 4 comme une mise à jour, sans effacer ses données. Ce dépôt contient les outils, les correctifs et le journal complet de ce qui a cassé, et pourquoi.
 
 Par [William M.](https://www.linkedin.com/in/william-moulin), avec l'aide de Claude (Anthropic).
 
@@ -22,35 +22,55 @@ Par [William M.](https://www.linkedin.com/in/william-moulin), avec l'aide de Cla
 
 | Accueil | À propos | Paramètres | Appareil photo |
 |:---:|:---:|:---:|:---:|
-| <img src="docs/images/home.webp" alt="Écran d'accueil HyperOS 3.1 sur le Mi MIX 3 5G, avec horloge, widget météo et applis" width="200"> | <img src="docs/images/about.webp" alt="Écran À propos du téléphone : Mi MIX 3 5G, HyperOS 3.0.302.0, Android 16, Build by William M." width="200"> | <img src="docs/images/settings.webp" alt="Paramètres d'HyperOS 3.1 en mode sombre, avec Wi-Fi et Bluetooth activés" width="200"> | <img src="docs/images/camera.webp" alt="Appli photo Xiaomi : aperçu d'une montre avec la caméra arrière" width="200"> |
+| <img src="docs/images/home.webp" alt="Écran d'accueil HyperOS 4 sur le Mi MIX 3 5G, avec horloge, widget météo et applis" width="200"> | <img src="docs/images/about.webp" alt="Écran À propos du téléphone : Mi MIX 3 5G, HyperOS 4.0.0.5, Build by William M." width="200"> | <img src="docs/images/settings.webp" alt="Paramètres d'HyperOS 4, avec Wi-Fi et Bluetooth activés" width="200"> | <img src="docs/images/camera.webp" alt="Appli photo Xiaomi : aperçu d'une montre avec la caméra arrière" width="200"> |
 
 ## Ce qui marche
 
 | Fonction | État |
 |---|---|
-| Démarrage, Wi-Fi, Bluetooth, SIM, son, vibration, recharge | ✅ |
+| Démarrage, Wi-Fi, Bluetooth, son, vibration, recharge | ✅ |
 | Caméras arrière et avant | ✅ |
 | Slider : l'ouvrir lance la caméra avant, le fermer quitte | ✅ |
 | Lecteur d'empreintes | ✅ |
-| 5G, GPS, NFC, autonomie | ⏳ pas encore testés au quotidien |
+| GPS | ✅ |
+| Applis Xiaomi : appareil photo, Galerie, Horloge, Vidéo | ✅ |
+| Google Play | ✅ |
+| NFC | ⚠️ le service plante parfois, puis redémarre seul |
+| Appels, données mobiles, 5G | ⏳ non vérifiés : la SIM est lue et les réseaux sont trouvés, mais l'opérateur refuse cette SIM (cause 8) |
+| Autonomie | ⏳ pas encore mesurée |
 | Mises à jour système (OTA) | ⛔ ne jamais les installer |
 
 Testé sur un seul téléphone, en décembre 2026.
 
-**Sécurité.** Ce n'est pas un système durci : de nombreux domaines SELinux sont encore permissifs et le bootloader est déverrouillé. Évitez pour l'instant les applis bancaires et votre compte principal.
+**Sécurité.** Ce n'est pas un système durci : presque tous les domaines SELinux sont encore permissifs (voir [`selinux-ajouts.cil`](hyperos4/selinux-ajouts.cil)) et le bootloader est déverrouillé. Évitez pour l'instant les applis bancaires et votre compte principal.
 
 ## Le principe
 
 ```mermaid
 flowchart LR
-  A["Portage HyperOS 3.1<br/>pour POCO X3 Pro"] -->|"système, product"| D["HyperOS 3.1<br/>sur Mi MIX 3 5G"]
-  B["LineageOS 23<br/>pour Mi MIX 3 5G"] -->|"noyau, pilotes"| D
+  A["Portage HyperOS 4 (bêta)<br/>pour POCO X3 Pro"] -->|"système, product"| D["HyperOS 4<br/>sur Mi MIX 3 5G"]
+  E["Portage HyperOS 3.1"] -->|"photo, galerie, horloge, vidéo"| D
+  B["LineageOS 23<br/>pour Mi MIX 3 5G"] -->|"pilotes, noyau corrigé"| D
   C["Correctifs<br/>de ce dépôt"] --> D
 ```
 
 ## Journal des pannes
 
 La partie la plus utile si vous portez HyperOS sur un autre appareil.
+
+### HyperOS 4
+
+| Symptôme | Cause | Correction |
+|---|---|---|
+| Blocage dès le chargement des règles SELinux d'Android 17 | Elles contiennent des règles netlink (`nlmsg`), et le noyau 4.14 tombe sur `BUG()` | Ces règles sont ignorées : [`noyau.patch`](hyperos4/noyau.patch) |
+| Programmes eBPF refusés | Android 17 regarde le numéro de version du noyau, pas ce qu'il sait faire. Celui-ci contient l'eBPF du 5.10 | Annoncer 5.10 aux chargeurs, à netd et aux applis. Pas 5.15 : `bind4_inet4_bind_5_15_t` est rejeté |
+| Retour en recovery, `enablefilecrypto_failed` | `vold` demande les clés de stockage avec une étiquette inconnue de la zone sécurisée de 2019 | Une instruction : `outils/vold_fbe.py`. C'est ce qui a permis la mise à jour sans effacement |
+| L'écran d'accueil plante en boucle, `EGL_NOT_INITIALIZED` | Les nouveaux domaines SELinux `platform_app_36` et `priv_app_36` sont absents des anciennes règles vendor : pas de mémoire graphique | Domaines ajoutés aux règles vendor |
+| Environ 7 000 erreurs en 2 minutes : `requesting nits when no mapping exists` | Pas de table de luminosité pour cet écran | Fichier dans `/vendor/etc/displayconfig`, nommé d'après l'identifiant de l'écran |
+| `iorapd`, `traced` et `millet_monitor` redémarrent sans fin | Services qui échouent sur cette version | Désactivés. Processeur au repos : 13 % sur la 3.1, 8 % sur la 4 (une mesure chacune) |
+| Pas d'appareil photo Xiaomi | Le portage fournit une appli photo ASUS | Appli de la 3.1 ajoutée à `system_ext`, avec ses permissions ; le slider l'ouvre |
+
+### HyperOS 3.1
 
 | Symptôme | Cause | Correction |
 |---|---|---|
@@ -75,6 +95,7 @@ La partie la plus utile si vous portez HyperOS sur un autre appareil.
 - [`scripts/`](scripts/) : Scripts macOS (adb, fastboot) pour sauvegarder, installer et diagnostiquer. Ils attendent des images que vous construisez vous-même.
 - [`outils/`](outils/) : Conversion ext4 vers tar avec les attributs, noyau, recherche dans les dex, correctifs. Les décalages sont propres aux versions utilisées, et des assertions arrêtent le script si un fichier diffère.
 - [`vendor/`](vendor/) : Fichiers et propriétés ajoutés à la partition vendor.
+- [`hyperos4/`](hyperos4/) : Correctif du noyau, ajouts SELinux, table de luminosité et slider pour HyperOS 4. Le correctif du noyau suit la licence du noyau Linux (GPL-2.0).
 - [`appli/`](appli/) : Petite appli de signature.
 
 Ce sont les vrais outils du projet, pas un installeur. À lire avant de lancer.
@@ -85,8 +106,8 @@ Ce projet vous a aidé à porter un autre téléphone, ou vous avez trouvé une 
 
 ## Crédits
 
-- **@dykssvayuuser** (dykss4ever) : portage HyperOS 3.1 pour POCO X3 Pro. Rien de tout ceci n'existerait sans lui.
+- **@dykssvayuuser** (dykss4ever) : portages HyperOS 3.1 et HyperOS 4 pour POCO X3 Pro. Rien de tout ceci n'existerait sans lui.
 - **Inkypen** : noyau et LineageOS pour `andromeda`.
 - **LineageOS**, **TWRP**, **erofs-utils**, **androguard**.
 
-Projet indépendant, sans lien avec Xiaomi. Code sous licence MIT, sauf `vendor/fstab.vendor`, dérivé de LineageOS.
+Projet indépendant, sans lien avec Xiaomi. Code sous licence MIT, sauf `vendor/fstab.vendor`, dérivé de LineageOS, et `hyperos4/noyau.patch` (GPL-2.0).

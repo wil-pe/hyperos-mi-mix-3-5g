@@ -1,0 +1,30 @@
+service hos_slider /system/bin/sh /vendor/etc/hos_slider.sh
+    user root
+    group root input system log readproc
+    seclabel u:r:init:s0
+    disabled
+
+# journaux du demarrage seulement, arretes des que le telephone est pret
+service hos_logcat /system/bin/logcat -b all -v threadtime -r 8192 -n 2 -f /cache/hos_logcat.txt
+    user root
+    group root system log readproc cache
+    seclabel u:r:init:s0
+    disabled
+
+service hos_dmesg /system/bin/sh -c "exec /system/bin/dmesg -w > /cache/hos_dmesg.txt"
+    user root
+    group root system log readproc cache
+    seclabel u:r:init:s0
+    disabled
+
+on post-fs-data
+    start hos_logcat
+    start hos_dmesg
+
+on property:sys.boot_completed=1
+    start hos_slider
+    stop hos_dmesg
+    stop hos_logcat
+    setprop persist.traced.enable 0
+    stop traced
+    stop traced_probes
