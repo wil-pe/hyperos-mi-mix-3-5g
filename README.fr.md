@@ -65,7 +65,7 @@ La partie la plus utile si vous portez HyperOS sur un autre appareil.
 | La caméra plante | L'appli est figée sur le profil `marble` et appelle un service absent | Profil générique : `outils/camera_1_profil.py` |
 | Caméra avant : « impossible de se connecter » | L'étiquette `com.xiaomi.cameraid.role.cameraId` manque : l'appli ouvre la caméra `-1` | Caméra 1 par défaut : `outils/camera_2_avant.py` |
 | Slider ignoré | HyperOS 3 ne le gère plus | `vendor/hos_slider.sh` écoute les touches `0x253` (ouvert) et `0x252` (fermé) |
-| Processeur occupé pour rien, environ 2 000 boucles par seconde | `sensors.touch.so` interroge un fichier absent du noyau | Retiré de `vendor/hals.conf` (correctif en cours de test) |
+| Processeur occupé pour rien | `sensors.touch.so` interroge un fichier absent du noyau | Retiré de `vendor/hals.conf` : environ 30 % de processeur en moins au repos (une mesure avant, une après) |
 
 > [!TIP]
 > **La leçon principale :** en remplaçant le système d'une ROM, on perd aussi les réglages matériels qu'elle y rangeait. Comparer les `getprop` et les `etc/permissions` avant et après fait gagner des heures.

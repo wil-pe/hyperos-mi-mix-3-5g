@@ -65,7 +65,7 @@ The most useful part if you are porting HyperOS to another device.
 | Camera crashes | The app is locked to the `marble` profile and calls a missing service | Generic profile: `outils/camera_1_profil.py` |
 | Front camera: "can't connect" | Tag `com.xiaomi.cameraid.role.cameraId` is missing, so the app opens camera `-1` | Defaults to camera 1: `outils/camera_2_avant.py` |
 | Slider ignored | HyperOS 3 no longer handles it | `vendor/hos_slider.sh` listens for keys `0x253` (open) and `0x252` (closed) |
-| CPU busy for nothing, about 2,000 loops per second | `sensors.touch.so` polls a file this kernel does not have | Removed from `vendor/hals.conf` (fix being tested) |
+| CPU busy for nothing | `sensors.touch.so` polls a file this kernel does not have | Removed from `vendor/hals.conf`: idle CPU use down about 30% (one measurement before, one after) |
 
 > [!TIP]
 > **Main lesson:** when you replace a ROM's system partition, you also lose the hardware settings stored in it. Comparing `getprop` and `etc/permissions` before and after saves hours.
