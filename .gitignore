@@ -1,0 +1,8 @@
+*.img
+*.zip
+*.apk
+*.jks
+*.bin
+sauvegarde_*/
+secours_*/
+*.log

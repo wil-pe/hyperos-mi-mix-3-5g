@@ -1,0 +1,8 @@
+service hos_slider /system/bin/sh /vendor/etc/hos_slider.sh
+    user root
+    group root input system log readproc
+    seclabel u:r:init:s0
+    disabled
+
+on property:sys.boot_completed=1
+    start hos_slider
