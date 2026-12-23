@@ -1,67 +1,90 @@
-# HyperOS 3.1 (Android 16) sur Xiaomi Mi MIX 3 5G
+<p align="center"><img src="docs/images/banner.webp" alt="HyperOS 3.1 on the Xiaomi Mi MIX 3 5G, from Android 9 to Android 16, next to a drawing of a sliding phone" width="100%"></p>
 
-Faire tourner HyperOS 3.1 sur un téléphone de 2019 (`andromeda`, Snapdragon 855) livré sous Android 9 : outils, correctifs et journal des pannes, par [William M.](https://www.linkedin.com/in/william-moulin), avec l'aide de Claude (Anthropic).
+<div align="center">
 
-*English: tools, patches and a debugging log for running HyperOS 3.1 (Android 16) on the Xiaomi Mi MIX 3 5G. No ROM image is distributed here.*
+**English** · [Français](README.fr.md) · [Español](README.es.md)
 
-> **Ce dépôt ne contient pas de ROM.** HyperOS appartient à Xiaomi. Vous y trouverez la méthode, pas une image prête à flasher.
+</div>
 
-> **Risque réel de rendre le téléphone inutilisable.** Sauvegardez d'abord EFS, persist, boot et la table des partitions. Uniquement pour `andromeda`, jamais pour le Mi MIX 3 4G (`perseus`). Aucune garantie.
+# HyperOS 3.1 (Android 16) on the Xiaomi Mi MIX 3 5G
 
-## État (décembre 2026, testé sur un seul téléphone)
+![Android 16](https://img.shields.io/badge/Android-16-3DDC84?logo=android&logoColor=white) ![HyperOS 3.1](https://img.shields.io/badge/HyperOS-3.1-FF6900) ![andromeda](https://img.shields.io/badge/device-andromeda-5F8FF0) [![MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-| Fonction | État |
+A 2019 phone that shipped with Android 9, now running HyperOS 3.1, slider included. This repository holds the tools, the patches and the full log of what broke and why.
+
+By [William M.](https://www.linkedin.com/in/william-moulin), with the help of Claude (Anthropic).
+
+> [!WARNING]
+> **This can brick your phone.** For `andromeda` (Mi MIX 3 **5G**) only, never for the 4G model (`perseus`). Back up EFS, persist, boot and the partition table first. No warranty.
+
+> [!NOTE]
+> **No ROM is distributed here.** HyperOS belongs to Xiaomi. You get the method, not a ready-to-flash image.
+
+<!-- captures -->
+
+## What works
+
+| Feature | Status |
 |---|---|
-| Démarrage, Wi-Fi, Bluetooth, SIM, son, vibration, recharge | OK |
-| Caméras arrière et avant | OK |
-| Slider : l'ouvrir lance la caméra avant, le fermer quitte | OK |
-| Lecteur d'empreintes | OK |
-| 5G, GPS, NFC, autonomie | pas encore testés à l'usage |
-| Mises à jour système (OTA) | à ne jamais installer |
+| Boot, Wi-Fi, Bluetooth, SIM, sound, vibration, charging | ✅ |
+| Rear and front cameras | ✅ |
+| Slider: open for the front camera, close to leave | ✅ |
+| Fingerprint reader | ✅ |
+| 5G, GPS, NFC, battery life | ⏳ not tested in daily use yet |
+| System updates (OTA) | ⛔ never install them |
 
-**Sécurité : ce n'est pas un système durci.** Pour la mise au point, de nombreux domaines SELinux sont en mode permissif et le bootloader est déverrouillé. À éviter pour la banque ou un compte principal.
+Tested on a single phone, December 2026.
 
-## Le principe
+**Security.** This is not a hardened system: many SELinux domains are still permissive and the bootloader is unlocked. Keep banking apps and your main account off it for now.
 
-Trois pièces assemblées dans les partitions dynamiques :
+## How it fits together
 
-1. **Le système** (`system`, `system_ext`, `product`, `mi_ext`, `odm`) vient d'un portage HyperOS 3.1 pour POCO X3 Pro (`vayu`), même famille de processeur.
-2. **Le matériel** (`vendor`, noyau) vient de LineageOS 23 pour `andromeda`.
-3. **Les correctifs** de ce dépôt font parler les deux.
+```mermaid
+flowchart LR
+  A["HyperOS 3.1 port<br/>for POCO X3 Pro"] -->|"system, product"| D["HyperOS 3.1<br/>on Mi MIX 3 5G"]
+  B["LineageOS 23<br/>for Mi MIX 3 5G"] -->|"kernel, drivers"| D
+  C["Patches<br/>from this repo"] --> D
+```
 
-## Journal des pannes
+## Debugging log
 
-La partie la plus utile si vous portez HyperOS sur un autre appareil.
+The most useful part if you are porting HyperOS to another device.
 
-| Symptôme | Cause | Correction |
+| Symptom | Cause | Fix |
 |---|---|---|
-| Boucle de 3 s | Préfixes en double (`ro.cust.test`, `ro.miui.`) dans `vendor_property_contexts` | Retirés côté vendor |
-| Composants réseau (BPF) exigeant un noyau 5.4 | Le noyau est un 4.14 | Le noyau annonce 5.4.186 (`outils/mkboot.py`) |
-| Logo sans fin, chien de garde | `sys.haptic.motor=zlinear` fait attendre le service `IVibrator/vibratorfeature`, absent | Propriété retirée |
-| `system_server` à court de mémoire | `dalvik.vm.heapsize=36m` dans le système HyperOS | 512m côté vendor |
-| Tout tourne, mais l'écran reste figé sur le logo | Commande inconnue `0x8000000` : le composer 2.4 rejette l'image entière | Une instruction remplacée par `nop` (`outils/composer_patch.py`) |
-| Pas de clavier | Restes de LineageOS dans `/data` : le Format Data avait échoué sans bruit | Effacement vérifié (`scripts/19-formater.sh`) |
-| NFC qui plante chaque seconde | `libnfc-nci.conf` était dans le système LineageOS | Copié dans `/vendor/etc` |
-| Pas de menu empreinte | `android.hardware.fingerprint.xml` était dans le système LineageOS | Copié dans `/vendor/etc/permissions` |
-| La caméra plante | L'appli photo est figée sur le profil `marble` et appelle un service absent | Profil générique (`outils/camera_1_profil.py`) |
-| Caméra avant : « impossible de se connecter » | L'étiquette `com.xiaomi.cameraid.role.cameraId` n'existe pas : l'appli ouvre la caméra `-1` | Caméra 1 par défaut (`outils/camera_2_avant.py`) |
-| Slider ignoré | HyperOS 3 ne gère plus le slider | `vendor/hos_slider.sh` écoute les touches `0x253` (ouvert) et `0x252` (fermé) |
+| 3-second boot loop | Duplicate prefixes (`ro.cust.test`, `ro.miui.`) in `vendor_property_contexts` | Removed on the vendor side |
+| BPF network components require kernel 5.4 | The kernel is a 4.14 | Kernel reports 5.4.186: `outils/mkboot.py` |
+| Endless logo, watchdog restarts | `sys.haptic.motor=zlinear` makes the system wait for a missing vibrator service | Property removed |
+| `system_server` out of memory | `dalvik.vm.heapsize=36m` in the HyperOS system | 512m on the vendor side |
+| Everything runs, but the screen stays on the logo | Unknown command `0x8000000`: the 2.4 composer drops the whole frame | One instruction replaced by `nop`: `outils/composer_patch.py` |
+| No keyboard | LineageOS leftovers in `/data`: Format Data had failed silently | Verified wipe: `scripts/19-formater.sh` |
+| NFC crashes every second | `libnfc-nci.conf` lived in the LineageOS system | Copied to `/vendor/etc` |
+| No fingerprint menu | `android.hardware.fingerprint.xml` lived in the LineageOS system | Copied to `/vendor/etc/permissions` |
+| Camera crashes | The app is locked to the `marble` profile and calls a missing service | Generic profile: `outils/camera_1_profil.py` |
+| Front camera: "can't connect" | Tag `com.xiaomi.cameraid.role.cameraId` is missing, so the app opens camera `-1` | Defaults to camera 1: `outils/camera_2_avant.py` |
+| Slider ignored | HyperOS 3 no longer handles it | `vendor/hos_slider.sh` listens for keys `0x253` (open) and `0x252` (closed) |
+| CPU busy for nothing, about 2,000 loops per second | `sensors.touch.so` polls a file this kernel does not have | Removed from `vendor/hals.conf` (fix being tested) |
 
-**La leçon générale :** en remplaçant le système d'une ROM, on perd aussi les réglages matériels qu'elle y rangeait. Comparer les `getprop` et les `etc/permissions` avant et après fait gagner des heures.
+> [!TIP]
+> **Main lesson:** when you replace a ROM's system partition, you also lose the hardware settings stored in it. Comparing `getprop` and `etc/permissions` before and after saves hours.
 
-## Contenu
+## What's inside
 
-- `scripts/` : scripts macOS (adb et fastboot) utilisés pour sauvegarder, installer et diagnostiquer. Ils attendent des images que vous devez construire vous-même.
-- `outils/` : conversion ext4 vers tar avec les attributs, noyau, recherche dans les dex, correctifs. Les décalages sont propres aux versions utilisées ; des assertions arrêtent le script si le fichier diffère.
-- `vendor/` : fichiers et propriétés ajoutés à la partition vendor.
-- `appli/` : petite appli de signature.
+- [`scripts/`](scripts/): macOS scripts (adb, fastboot) to back up, install and diagnose. They expect images you build yourself.
+- [`outils/`](outils/): Tools: ext4 to tar with attributes, kernel, dex search, patches. Offsets are version-specific, and assertions stop the script if a file differs.
+- [`vendor/`](vendor/): Files and properties added to the vendor partition.
+- [`appli/`](appli/): Small signature app.
 
-Ce sont les outils réels du projet, pas un installeur : chemins à adapter, lecture conseillée avant toute exécution.
+These are the project's real tools, not an installer. Script messages are in French. Read before you run.
 
-## Crédits
+## Contributing
 
-- **@dykssvayuuser** (dykss4ever) : portage HyperOS 3.1 pour POCO X3 Pro, sans lequel rien de ceci n'existerait
-- **Inkypen** : noyau et LineageOS pour `andromeda`
-- **LineageOS**, **TWRP**, **erofs-utils**, **androguard**
+Did this help you port another phone, or did you find a mistake? Open an issue with your model and a log. Remove IMEI and serial numbers first. Please do not ask for the ROM.
 
-Projet indépendant, sans lien avec Xiaomi. Code de ce dépôt sous licence MIT, sauf `vendor/fstab.vendor`, dérivé de LineageOS.
+## Credits
+
+- **@dykssvayuuser** (dykss4ever): HyperOS 3.1 port for the POCO X3 Pro. None of this would exist without it.
+- **Inkypen**: kernel and LineageOS for `andromeda`.
+- **LineageOS**, **TWRP**, **erofs-utils**, **androguard**.
+
+Independent project, not affiliated with Xiaomi. Code under the MIT license, except `vendor/fstab.vendor`, derived from LineageOS.
