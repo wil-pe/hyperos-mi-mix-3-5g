@@ -54,6 +54,15 @@ flowchart LR
   C["Correctifs<br/>de ce dépôt"] --> D
 ```
 
+## Sous le capot
+
+Quelques-unes des astuces qui ont rendu ça possible, détaillées dans **[la page technique](docs/technique.md)** :
+
+- Un noyau 4.14 qui annonce 5.10, mais seulement aux processus qui ont besoin de l'entendre.
+- Une seule instruction ARM changée dans `vold`, et les données chiffrées survivent au saut vers Android 17.
+- Une appli de 150 Mo modifiée sur place, sans changer sa taille d'un octet.
+- Des partitions Android fabriquées sans root et sans rien monter.
+
 ## Journal des pannes
 
 La partie la plus utile si vous portez HyperOS sur un autre appareil.

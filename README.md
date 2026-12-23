@@ -54,6 +54,15 @@ flowchart LR
   C["Patches<br/>from this repo"] --> D
 ```
 
+## Under the hood
+
+Some of the things that made this possible, detailed in **[the technical page](docs/technical.md)**:
+
+- A 4.14 kernel that reports 5.10, but only to the processes that need to hear it.
+- One ARM instruction changed in `vold`, and the encrypted data survives the jump to Android 17.
+- A 150 MB app edited in place, without changing its size by a single byte.
+- Android partitions built without root and without mounting anything.
+
 ## Debugging log
 
 The most useful part if you are porting HyperOS to another device.
